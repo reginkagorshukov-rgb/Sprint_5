@@ -1,21 +1,14 @@
 import pytest
-import time
-import random
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from ..locators import LoginLocators, RegistrationLocators
+from ..generate_email import generate_email
 
 
 class TestRegistration:
 
-    @staticmethod
-    def generate_email():
-        timestamp = int(time.time() * 1000)
-        random_num = random.randint(1, 9999)
-        return f"testuser_{timestamp}_{random_num}@example.com"
-
     def test_successful_registration(self, driver):
-        email = self.generate_email()
+        email = generate_email()
         password = "Test123456"
         
         driver.find_element(*LoginLocators.LOGIN_BUTTON).click()

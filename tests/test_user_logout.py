@@ -1,14 +1,14 @@
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from ..locators import LoginLocators, LogoutLocators
-
+from ..user_data import UserData
 
 class TestLogout:
     
     def test_successful_logout(self, driver):
-        email = "gorshukov@mail.ru"
-        password = "123"
-
+        email = UserData.USER["email"]
+        password = UserData.USER["password"]
+        
         driver.find_element(*LoginLocators.LOGIN_BUTTON).click()
         WebDriverWait(driver, 10).until(
             EC.presence_of_element_located(LoginLocators.EMAIL_INPUT)
